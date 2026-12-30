@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Automation"
+  short_description: "用 Fusion 官方 MCP 进行参数化建模、几何检查和文件回读验证"
+  default_prompt: "用 $fusion-automation 检查当前 Fusion 设计的参数、草图约束和特征历史，报告实际测量值。"

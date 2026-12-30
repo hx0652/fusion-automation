@@ -1,0 +1,31 @@
+schema: 1
+scope: Autodesk Fusion desktop MCP on Windows
+build: "2707.1.38"
+levels:
+  verified: 已在下列用例实际执行，其他模型或版本需复核
+  review: 仅有方法或部分证据，需当前任务实测
+  failed_case: 有特定失败记录，不据此外推其他用例
+verified:
+  inspect: 活动参数化零件，读取用户参数、实例路径列表、特征健康、物理材料与实体
+  plate: 原点矩形，贯穿切除，等径四孔，四条竖边圆角，6061，双草图完全约束
+  change: 六个参数双向修改，包含等半径孔与外圆角的区分
+  check: 单个连通实体，14 面，圆柱面边界和解析体积
+  export: 无外链单零件，分别生成 F3D 与 STEP
+  roundtrip: 在 Fusion 导入两份副本，检查几何，回放 F3D 历史
+case:
+  units: mm
+  order: [PlateLength, PlateWidth, PlateThickness, BoreDia, EdgeOffset, CornerRadius]
+  initial: [120, 80, 10, 6.5, 10, 3]
+  changed: [150, 90, 12, 8, 12, 4]
+  volume_mm3: [94595.420443, 159422.442632]
+  timeline_positions: [2, 4, 5]
+  face_counts: [6, 10, 14]
+  procedure: references/plate.md
+failed_case:
+  native_hole: 四个构造矩形角点传给 HoleFeatures.add 时出现 InternalValidationError logicalSelection
+  step_material: 导入后材料为钢，不能据此计算原铝件的质量
+review:
+  - 多组件装配、关节、干涉和运动
+  - 扫掠、放样、钣金、螺纹与曲面
+  - 工程图、CAM、仿真、电子设计
+  - 其他版本、跨 CAD 交换与多语言材料库

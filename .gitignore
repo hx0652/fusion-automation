@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.reply
+*.f3d
+*.f3z
+*.step
+*.stp
+.env
+.DS_Store
+*.log
+/.work/
